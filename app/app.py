@@ -34,16 +34,44 @@ def database_check():
         )
 
         with connection.cursor() as cursor:
-            cursor.execute("SELECT version();")
-            version = cursor.fetchone()[0]
+            cursor.execute("""
+                CREATE TABLE IF NOT EXISTS app_status (
+                    id SERIAL PRIMARY KEY,
+                    message VARCHAR(255) NOT NULL,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+            """)
+
+            cursor.execute(
+                "INSERT INTO app_status (message) VALUES (%s) RETURNING id;",
+                ("Database connection successful",)
+            )
+
+            inserted_id = cursor.fetchone()[0]
+
+            cursor.execute(
+                "SELECT id, message, created_at FROM app_status WHERE id = %s;",
+                (inserted_id,)
+            )
+
+            record = cursor.fetchone()
+
+        connection.commit()
 
         return jsonify(
             status="connected",
             database="PostgreSQL",
-            version=version
+            record={
+                "id": record[0],
+                "message": record[1],
+                "created_at": record[2].isoformat()
+            }
         )
 
     except Exception as error:
+        if connection:
+            connection.rollback()
+
         return jsonify(
             status="error",
             message=str(error)
