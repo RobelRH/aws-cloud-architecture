@@ -56,22 +56,22 @@ SSM Parameter Store
 
 Two application instances run across separate Availability Zones to support high availability.
 
-![EC2 Application Instances](docs/screenshots/01-ec2-instances.png)
+![EC2 Application Instances](docs/screenshots/01-ec2-instances.jpg)
 
 ### Application Load Balancer
 
 Both EC2 instances are registered with the ALB target group and pass health checks.
 
-![ALB Healthy Targets](docs/screenshots/02-alb-targets.png)
+![ALB Healthy Targets](docs/screenshots/02-alb-targets.jpg)
 
 ### PostgreSQL Connectivity
 
 The application successfully connects to Amazon RDS PostgreSQL and performs database operations.
 
-![PostgreSQL Connectivity](docs/screenshots/03-postgresql-db.png)
+![PostgreSQL Connectivity](docs/screenshots/03-postgresql-db.jpg)
 
 ### CloudWatch Monitoring
 
 Amazon CloudWatch monitors the ALB target group for unhealthy application targets.
 
-![CloudWatch Alarm](docs/screenshots/04-cloudwatch-alarm.png)
+![CloudWatch Alarm](docs/screenshots/04-cloudwatch-alarm.jpg)
