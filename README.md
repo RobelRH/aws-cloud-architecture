@@ -50,6 +50,8 @@ SSM Parameter Store
      |
      +----> Database password retrieved at runtime
 
+```
+
 ## Deployment
 
 ### EC2 Application Instances
