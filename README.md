@@ -1,8 +1,12 @@
 # AWS Highly Available Cloud Architecture
 
-A hands-on AWS portfolio project demonstrating the design and deployment of a highly available, secure, and infrastructure-as-code managed web application environment.
+A hands-on AWS project demonstrating the design and deployment of a highly available, secure, and infrastructure-as-code managed web application environment.
 
 The infrastructure is provisioned using Terraform and runs a Dockerized Flask application connected to PostgreSQL on Amazon RDS.
+
+## Architecture Diagram
+
+![AWS Highly Available Cloud Architecture](diagrams/aws-architecture.png)
 
 ## Architecture
 
@@ -45,3 +49,29 @@ EC2 IAM Role
 SSM Parameter Store
      |
      +----> Database password retrieved at runtime
+
+## Deployment
+
+### EC2 Application Instances
+
+Two application instances run across separate Availability Zones to support high availability.
+
+![EC2 Application Instances](docs/screenshots/01-ec2-instances.png)
+
+### Application Load Balancer
+
+Both EC2 instances are registered with the ALB target group and pass health checks.
+
+![ALB Healthy Targets](docs/screenshots/02-alb-targets.png)
+
+### PostgreSQL Connectivity
+
+The application successfully connects to Amazon RDS PostgreSQL and performs database operations.
+
+![PostgreSQL Connectivity](docs/screenshots/03-postgresql-db.png)
+
+### CloudWatch Monitoring
+
+Amazon CloudWatch monitors the ALB target group for unhealthy application targets.
+
+![CloudWatch Alarm](docs/screenshots/04-cloudwatch-alarm.png)
