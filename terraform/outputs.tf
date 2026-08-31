@@ -36,3 +36,23 @@ output "database_security_group_id" {
   description = "Security group ID for the PostgreSQL database"
   value       = aws_security_group.database.id
 }
+
+output "app_public_ip" {
+  description = "Public IPv4 address of the application instance"
+  value       = aws_instance.app.public_ip
+}
+
+output "app_url" {
+  description = "URL of the deployed application"
+  value       = "http://${aws_instance.app.public_ip}"
+}
+
+output "database_endpoint" {
+  description = "RDS PostgreSQL endpoint"
+  value       = aws_db_instance.postgres.address
+}
+
+output "load_balancer_url" {
+  description = "Public URL of the Application Load Balancer"
+  value       = "http://${aws_lb.app.dns_name}"
+}

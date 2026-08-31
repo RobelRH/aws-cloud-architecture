@@ -15,3 +15,15 @@ variable "environment" {
   type        = string
   default     = "portfolio"
 }
+
+variable "db_username" {
+  description = "PostgreSQL master username"
+  type        = string
+  default     = "cloudadmin"
+}
+
+variable "db_password" {
+  description = "PostgreSQL master password"
+  type        = string
+  sensitive   = true
+}
