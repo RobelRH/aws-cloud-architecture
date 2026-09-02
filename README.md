@@ -2,7 +2,7 @@
 
 A hands-on AWS project demonstrating the design and deployment of a highly available, secure, and infrastructure-as-code managed web application environment.
 
-The infrastructure is provisioned using Terraform and runs a Dockerized Flask application connected to PostgreSQL on Amazon RDS.
+The infrastructure is provisioned using Terraform and runs a Dockerized Flask application connected to PostgreSQL on Amazon RDS for PostgreSQL.
 
 ## Architecture Diagram
 
