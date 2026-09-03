@@ -10,7 +10,7 @@ app = Flask(__name__)
 def home():
     return jsonify(
         project="AWS Cloud Architecture Showcase",
-        message="Application is running successfully"
+        message="Application is running successfully."
     )
 
 
