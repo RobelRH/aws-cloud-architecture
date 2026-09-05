@@ -4,7 +4,7 @@ A hands-on AWS project demonstrating the design and deployment of a highly avail
 
 The infrastructure is provisioned using Terraform and runs a Dockerized Flask application connected to PostgreSQL on Amazon RDS for PostgreSQL.
 
-## Architecture Diagram
+## Architecture Diagram of the System
 
 ![AWS Highly Available Cloud Architecture](diagrams/aws-architecture.png)
 
