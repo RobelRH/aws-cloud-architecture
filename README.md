@@ -1,4 +1,4 @@
-# AWS Highly Available Cloud Architecture
+# AWS Highly Available Cloud Architecture - AWS
 
 A hands-on AWS project demonstrating the design and deployment of a highly available, secure, and infrastructure-as-code managed web application environment.
 
